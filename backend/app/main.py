@@ -1,5 +1,5 @@
 # /app/main.py
-# Module 5 Project — AI-Ready Needs Manager API
+# Module 5 Project — AI Needs Manager API
 #
 
 import logging
@@ -77,6 +77,14 @@ app = FastAPI(
     openapi_tags=tags_metadata,
 )
 
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+
+    return response
 
 @app.exception_handler(APIException)
 async def api_exception_handler(request: Request, exc: APIException):
